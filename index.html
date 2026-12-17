@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivaah Packaging — Make to Deliver</title>
+<style>
+  :root{
+    --bg:#f0ece1; --panel:#fffdf8; --ink:#1c1b18; --muted:#6b6658; --line:#e4ddcc;
+    --teal:#0f7d72; --teal-d:#0a5c54; --amber-bg:#fdf0e3; --amber-br:#f0c99a;
+    --amber-ink:#9a5a1a; --ok:#0f7d72; --warn:#b4731a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  /* login */
+  .login{max-width:380px;margin:12vh auto 0;padding:28px;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:14px}
+  .login .lg{width:34px;height:34px;border-radius:9px;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:18px}
+  .login h1{margin:0;font-size:21px} .login p{margin:0;color:var(--muted);font-size:14px}
+  .field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+  .input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .submit{font:inherit;font-weight:700;padding:11px;border:0;border-radius:9px;background:var(--teal);color:#fff;cursor:pointer}
+  .bad{color:#b4402a;font-size:13px;margin:0}
+  .relogin{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding:14px 18px;border-radius:12px;
+    background:#fdf4e7;border:1px solid var(--amber-br)}
+  .relogin .tx{flex:1;font-size:14px;color:var(--amber-ink)} .relogin .tx strong{color:var(--ink)}
+  .relogin button{font:inherit;font-weight:700;padding:10px 20px;border:0;border-radius:9px;background:var(--teal);color:#fff;cursor:pointer}
+  #app.dim{opacity:.55;pointer-events:none}
+  .topbar{background:#141a17;color:#f0ece1;display:flex;align-items:center;gap:14px;
+    padding:11px 24px;font-size:14px;flex-wrap:wrap}
+  .logo{width:26px;height:26px;border-radius:7px;background:var(--teal);color:#fff;display:grid;
+    place-items:center;font-weight:800;font-size:15px}
+  .brand{font-weight:700}.topbar .sep{opacity:.35}.topbar .dept{opacity:.75}
+  .topbar .live{margin-left:auto;font-size:12px;opacity:.8}
+  .topbar .live.err{color:#f3b4a3;opacity:1}
+  .topbar .out{font-size:12px;opacity:.7;cursor:pointer;text-decoration:underline;margin-left:10px}
+  .wrap{max-width:1140px;margin:0 auto;padding:22px 24px 60px}
+  .crumb{color:var(--teal-d);font-size:14px;font-weight:600;margin-bottom:22px}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);font-size:12.5px;font-weight:700;margin-bottom:10px}
+  .headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+  h1{font-size:40px;line-height:1.12;margin:0;max-width:760px;font-weight:800;letter-spacing:-.5px}
+  h1 .assume{border-bottom:2px dashed var(--amber-br);cursor:help}
+  .sub{color:var(--muted);font-size:14px;margin-top:14px}.sub b{color:var(--teal-d);font-weight:600}
+  .toggle{display:inline-flex;background:#e7e0d0;border-radius:11px;padding:4px}
+  .toggle button{border:0;background:transparent;padding:8px 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+  .toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:26px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card.alert{background:var(--amber-bg);border-color:var(--amber-br)}
+  .card .k{letter-spacing:.11em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--muted)}
+  .card.alert .k{color:var(--amber-ink)}
+  .card .v{font-size:27px;font-weight:800;margin:9px 0 3px;letter-spacing:-.5px}
+  .card .u{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+  .card .f{font-size:12.5px;color:var(--muted)}.card.alert .f{color:var(--amber-ink)}
+  .pill{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:20px;
+    background:#f3e6cf;color:var(--amber-ink);border:1px solid var(--amber-br);vertical-align:middle;margin-left:6px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .panel.assume{border-style:dashed;border-color:var(--amber-br);background:#fffbf4}
+  .panel h2{font-size:18px;margin:0 0 3px;font-weight:800}
+  .panel .note{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0}.row .name{font-weight:700;font-size:14.5px}
+  .row .meta{color:var(--muted);font-size:12.5px;margin-top:2px}.row .right{text-align:right;white-space:nowrap}
+  .row .amt{font-weight:800;font-size:15px}.late{color:#b4402a;font-weight:700;font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:12.5px;color:var(--muted)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .dot.liv{background:var(--teal)}.dot.ass{background:var(--amber-br)}
+  .foot{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6}
+  .skel{color:var(--muted)}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<form class="login" id="login" hidden>
+  <div class="lg">S</div>
+  <h1>Make to Deliver</h1>
+  <p>Shivaah Packaging · live production &amp; dispatch. Use the same login as the Tally / Accounts dashboard.</p>
+  <label class="field" for="le">Login name<input class="input" id="le" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+  <label class="field" for="lp">Password<input class="input" id="lp" type="password" autocomplete="current-password" required></label>
+  <button class="submit" id="ls" type="submit">Sign in</button>
+  <p class="bad" id="lerr" role="alert" hidden></p>
+</form>
+
+<div id="app" hidden>
+  <div class="relogin" id="relogin" hidden role="alert">
+    <span class="tx"><strong>Signed out for safety.</strong> Figures below are from your last check. Sign in to load today's live data.</span>
+    <button id="resign" type="button">Sign in</button>
+  </div>
+  <div class="topbar">
+    <div class="logo">S</div>
+    <span class="brand">Shivaah Packaging</span>
+    <span class="sep">·</span><span class="dept">Make to Deliver</span>
+    <span class="live" id="status">Loading…</span>
+    <span class="out" id="signout">Sign out</span>
+  </div>
+
+  <div class="wrap">
+    <div class="crumb">Production → Dispatch</div>
+    <div class="eyebrow" id="eyebrow">MAKE TO DELIVER</div>
+    <div class="headrow">
+      <h1><span id="hl-metres">—</span> metres made<span id="hl-when"></span>.
+          <span class="assume" title="No promised-delivery date is recorded in Tally yet — this is an assumption. See the data-request sheet."><span id="hl-late">4</span> orders past their promised date.</span></h1>
+      <div class="toggle">
+        <button data-w="day" class="on">Daily</button>
+        <button data-w="week">Weekly</button>
+        <button data-w="month">Monthly</button>
+      </div>
+    </div>
+    <div class="sub">Production journals · Tally stock · roll/batch traceability · sales dispatch &nbsp;·&nbsp; <b>reviewed with Govind and Sajal</b></div>
+
+    <div class="cards">
+      <div class="card"><div class="k">Metres produced</div>
+        <div class="v"><span id="c-metres">—</span><span class="u">m</span></div>
+        <div class="f">Target 20,000 m <span class="pill">ASSUMED</span></div></div>
+      <div class="card"><div class="k">Pouches finished</div>
+        <div class="v" id="c-pouches">—</div><div class="f">QC &amp; finishing · ready to pack</div></div>
+      <div class="card alert"><div class="k">Waiting for dispatch</div>
+        <div class="v">23</div><div class="f">4 past promised date <span class="pill">ASSUMED</span></div></div>
+      <div class="card"><div class="k">Jumbo rolls opened</div>
+        <div class="v" id="c-jumbos">—</div><div class="f">Traced to <span id="c-cutlots">—</span> cut lots</div></div>
+      <div class="card alert"><div class="k">Below reorder level</div>
+        <div class="v">2</div><div class="f">Reorder levels from Manish sheet <span class="pill">ASSUMED</span></div></div>
+    </div>
+
+    <div class="cols">
+      <div class="panel assume">
+        <h2>Late dispatches <span class="pill">ASSUMED</span></h2>
+        <p class="note">Needs a promised-delivery date per order — not in Tally today. Example layout; real once the order sheet is in.</p>
+        <div id="late-list"></div>
+      </div>
+      <div class="panel">
+        <h2>Production by process</h2>
+        <p class="note">Live from Tally process journals — Slitting → Printing → Pouching → QC &amp; Finishing.</p>
+        <div id="byline"><p class="skel">Loading…</p></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="panel">
+        <h2>Dispatched / invoiced</h2>
+        <p class="note">Live sales invoices.</p>
+        <div id="disp-list"><p class="skel">Loading…</p></div>
+      </div>
+      <div class="panel">
+        <h2>Jumbo rolls opened</h2>
+        <p class="note">Slitting process — each jumbo traced to its cut lots by batch code.</p>
+        <div id="jumbo-list"><p class="skel">Loading…</p></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot liv"></span>Live from your Tally (via Supabase)</span>
+      <span><span class="dot ass"></span>Assumed for now — we're collecting the real data from you</span>
+    </div>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const SUPABASE_URL="https://pvixwpksfniwwwktrygw.supabase.co";
+  const PUBLIC_KEY="sb_publishable_7sObIkBbeGgJOn7f7LXMbQ_HlIU1cji";
+  const STORE="accounting-dashboard-session";   // shared with Accounts dashboard = one sign-in for both
+  const REFRESH_MINUTES=10;
+  const el=id=>document.getElementById(id);
+  let session=null, timer=null, refreshing=null, everLoaded=false;
+  const saveSession=s=>{session=s;try{s?localStorage.setItem(STORE,JSON.stringify(s)):localStorage.removeItem(STORE);}catch(e){}};
+  const readSession=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"null");}catch(e){return null;}};
+
+  async function auth(grant,body){
+    const res=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type="+grant,{method:"POST",
+      headers:{"apikey":PUBLIC_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok||!j.access_token) throw new Error(/invalid login/i.test(j.error_description||j.msg||j.message||"")?"That login name or password is not right.":(j.error_description||j.msg||j.message||"Sign-in failed."));
+    return {access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(Number(j.expires_in)||3600)*1000};
+  }
+  async function freshToken(){
+    if(!session) throw new Error("Please sign in again.");
+    if(Date.now()>session.expires_at-60000){
+      if(!refreshing){const rt=session.refresh_token;
+        refreshing=auth("refresh_token",{refresh_token:rt}).then(s=>{saveSession(s);})
+          .catch(()=>{saveSession(null);throw new Error("Please sign in again.");}).finally(()=>{refreshing=null;});}
+      await refreshing;}
+    if(!session) throw new Error("Please sign in again.");
+    return session.access_token;
+  }
+  async function ask(sql){
+    const token=await freshToken();
+    const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/ask_query",{method:"POST",
+      headers:{"apikey":PUBLIC_KEY,"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({sql})});
+    const j=await res.json().catch(()=>({}));
+    if(res.status===401) throw new Error("Please sign in again.");
+    if(!res.ok) throw new Error(j.message||"Tally did not answer ("+res.status+").");
+    if(!j.ok) throw new Error(j.error||"The query failed.");
+    return j.rows||[];
+  }
+
+  function showLogin(msg){clearInterval(timer);el("relogin").hidden=true;el("app").classList.remove("dim");el("app").hidden=true;el("login").hidden=false;el("lerr").hidden=!msg;el("lerr").textContent=msg||"";}
+  function showBanner(){clearInterval(timer);el("login").hidden=true;el("app").hidden=false;el("app").classList.add("dim");el("relogin").hidden=false;}
+  function status(t,bad){el("status").textContent=t;el("status").classList.toggle("err",!!bad);}
+
+  // ---- live queries ----
+  const TODAY="(now() AT TIME ZONE 'Asia/Kolkata')::date";
+  const Q={
+    prod:"SELECT to_char(l.date,'YYYY-MM-DD') AS date, l.voucher_type AS proc, coalesce(s.base_unit,'?') AS unit, round(sum(l.qty)::numeric,1) AS qty "+
+         "FROM tally_x_batch_lines l LEFT JOIN tally_stock_position s ON s.stock_item=l.stock_item AND s.company_id=l.company_id "+
+         "WHERE l.voucher_type LIKE 'SJ-%' AND l.direction='in' AND lower(l.stock_item) NOT LIKE '%wastage%' "+
+         "AND l.date > "+TODAY+" - 45 AND l.date <= "+TODAY+" GROUP BY 1,2,3 ORDER BY 1 DESC",
+    slit:"SELECT to_char(l.date,'YYYY-MM-DD') AS date, l.direction, l.batch, l.stock_item "+
+         "FROM tally_x_batch_lines l WHERE l.voucher_type='SJ-SLITTING PROCESS' AND l.batch IS NOT NULL AND l.batch<>'Primary Batch' "+
+         "AND l.date > "+TODAY+" - 45 AND l.date <= "+TODAY+" ORDER BY 1 DESC",
+    sales:"SELECT to_char(date,'YYYY-MM-DD') AS date, voucher_number, round(abs(amount)::numeric,0) AS amt "+
+         "FROM tally_vouchers_v WHERE voucher_type='Sales' AND is_cancelled IS NOT TRUE "+
+         "AND date > "+TODAY+" - 45 AND date <= "+TODAY+" ORDER BY 1 DESC",
+    recent:"SELECT to_char(date,'YYYY-MM-DD') AS date, party, stock_item, round(qty::numeric,0) AS qty, round(amount::numeric,0) AS amt "+
+         "FROM tally_x_batch_lines WHERE voucher_type='Sales' AND party IS NOT NULL ORDER BY date DESC, voucher_number DESC LIMIT 8"
+  };
+
+  const isM=u=>/mtr|meter|metre/i.test(u), isP=u=>/^(pcs|nos|pc)$/i.test(u),
+        isK=u=>/kg|grm/i.test(u), isR=u=>/reel/i.test(u);
+  const PNAME={"SJ-SLITTING PROCESS":"Slitting","SJ-PRINTING PROCESS":"Printing","SJ-POUCHING PROCESS":"Pouching","SJ-QC & FINISHING PROCESS":"QC & Finishing"};
+  const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN"), num=n=>Math.round(Number(n||0)).toLocaleString("en-IN");
+
+  let MODEL=null, cur="day";
+  function build(prod,slit,sales,recent){
+    const pdates=prod.map(r=>r.date).sort();
+    const anchor=pdates.length?pdates[pdates.length-1]:null;
+    const a=anchor?new Date(anchor+"T00:00:00Z"):new Date();
+    const wkStart=new Date(a); wkStart.setUTCDate(a.getUTCDate()-6);
+    const wk=wkStart.toISOString().slice(0,10), mo=anchor?anchor.slice(0,7):"";
+    const inWin={day:d=>d===anchor, week:d=>d>=wk&&d<=anchor, month:d=>d.slice(0,7)===mo};
+    const whenTxt={day:anchor?(" on "+fmt(anchor)):"", week:" this week", month:anchor?(" in "+new Date(anchor+"T00:00:00Z").toLocaleDateString("en-GB",{month:"long",timeZone:"UTC"})):""};
+    const M={};
+    for(const w of ["day","week","month"]){
+      const P=prod.filter(r=>inWin[w](r.date));
+      const metres=P.filter(r=>isM(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+      const pouches=P.filter(r=>r.proc==="SJ-QC & FINISHING PROCESS"&&isP(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+      const byline=[];
+      for(const pk of Object.keys(PNAME)){
+        const rows=P.filter(r=>r.proc===pk); if(!rows.length) continue;
+        const kg=rows.filter(r=>isK(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+        const pc=rows.filter(r=>isP(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+        const mt=rows.filter(r=>isM(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+        const re=rows.filter(r=>isR(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+        const parts=[]; if(pc) parts.push(num(pc)+" pcs"); if(mt) parts.push(num(mt)+" m"); if(re) parts.push(num(re)+" reels"); if(kg) parts.push(num(kg)+" kg");
+        byline.push([PNAME[pk],parts.join(" · ")||"—"]);
+      }
+      const sl=slit.filter(r=>inWin[w](r.date));
+      const jumbos=new Set(sl.filter(r=>r.direction==="out").map(r=>r.batch)).size;
+      const cutlots=new Set(sl.filter(r=>r.direction==="in").map(r=>r.batch)).size;
+      const S=sales.filter(r=>inWin[w](r.date));
+      M[w]={metres,pouches,byline,jumbos,cutlots,when:whenTxt[w],
+            dispatched:new Set(S.map(r=>r.voucher_number)).size, dispVal:S.reduce((s,r)=>s+ +r.amt,0)};
+    }
+    // jumbo list: recent distinct out-batches
+    const seen=new Set(), jl=[];
+    for(const r of slit.filter(r=>r.direction==="out")){ if(seen.has(r.batch))continue; seen.add(r.batch);
+      jl.push([r.batch, r.stock_item, r.date]); if(jl.length>=5)break; }
+    MODEL={M,anchor,jl,recent};
+    document.getElementById("asof_set")&&0;
+    el("foot").innerHTML="Live figures read from Shivaah Packaging's Tally (synced to Supabase). Production entries currently run to <b>"+(anchor||"—")+"</b>; sales invoices are current to today. Boxes marked ASSUMED have no source in Tally yet — see the data-request sheet.";
+    el("jumbo-list").innerHTML=jl.length?jl.map(([b,it,d])=>`<div class="row"><div><div class="name">${b}</div><div class="meta">${it} · opened ${fmt(d)}</div></div></div>`).join(""):'<p class="skel">No slitting runs in range.</p>';
+    el("late-list").innerHTML=[["Nav Bharat Agencies","Medical grade flat pouch · 30×45 cm · 60,000 pcs","2 days late"],["Biorad Medisys","Gusset reel · 15 cm · 120 reels","1 day late"],["SRS Sterisure","Tyvek flat reel · 10 cm × 70 m · 80 reels","1 day late"],["Joja Surgical","Self-seal pouch · 90×250 mm · 40,000 pcs","1 day late"]].map(([n,m,l])=>`<div class="row"><div><div class="name">${n}</div><div class="meta">${m}</div></div><div class="right"><div class="late">${l}</div><button class="btn" style="margin-top:6px">Update buyer</button></div></div>`).join("");
+    draw(cur);
+  }
+  function fmt(d){try{return new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});}catch(e){return d;}}
+  function draw(w){
+    cur=w; if(!MODEL) return; const d=MODEL.M[w];
+    el("hl-metres").textContent=num(d.metres); el("hl-when").textContent=d.when;
+    el("c-metres").textContent=num(d.metres); el("c-pouches").textContent=num(d.pouches);
+    el("c-jumbos").textContent=d.jumbos; el("c-cutlots").textContent=d.cutlots;
+    el("eyebrow").textContent="MAKE TO DELIVER"+(MODEL.anchor?(" · AS OF "+fmt(MODEL.anchor).toUpperCase()):"");
+    el("byline").innerHTML=d.byline.length?d.byline.map(([n,v])=>`<div class="row"><div class="name">${n}</div><div class="right"><div class="amt" style="font-size:14px">${v}</div></div></div>`).join(""):'<p class="skel">No production entries in this range.</p>';
+    el("disp-list").innerHTML=`<div class="row"><div><div class="name">${d.dispatched} invoices dispatched</div><div class="meta">${d.when.trim()||"this period"}</div></div><div class="right"><div class="amt">${inr(d.dispVal)}</div></div></div>`
+      + (MODEL.recent||[]).map(r=>`<div class="row"><div><div class="name">${r.party}</div><div class="meta">${r.stock_item} · ${num(r.qty)}</div></div><div class="right"><div class="amt">${inr(r.amt)}</div></div></div>`).join("");
+  }
+
+  async function load(){
+    try{
+      status("Loading live data…");
+      const [prod,slit,sales,recent]=await Promise.all([ask(Q.prod),ask(Q.slit),ask(Q.sales),ask(Q.recent)]);
+      el("app").classList.remove("dim"); el("login").hidden=true; el("relogin").hidden=true; el("app").hidden=false;
+      build(prod,slit,sales,recent); everLoaded=true;
+      status("Live · updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));
+      clearInterval(timer); timer=setInterval(load,REFRESH_MINUTES*60000);
+    }catch(e){
+      if(/sign in/i.test(e.message)){ if(everLoaded) showBanner(); else showLogin(e.message); }
+      else status(e.message,true);
+    }
+  }
+  function start(){ el("login").hidden=true; el("relogin").hidden=true; el("app").hidden=false; load(); }
+
+  document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".toggle button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); draw(b.dataset.w);});
+  el("login").addEventListener("submit",async ev=>{ev.preventDefault();const btn=el("ls");btn.disabled=true;el("lerr").hidden=true;
+    try{const name=el("le").value.trim().toLowerCase();
+      saveSession(await auth("password",{email:name.includes("@")?name:name+"@people.tallydata.invalid",password:el("lp").value.trim()}));
+      el("lp").value=""; start();
+    }catch(e){el("lerr").textContent=e.message;el("lerr").hidden=false;}finally{btn.disabled=false;}});
+  el("signout").addEventListener("click",()=>{const t=session&&session.access_token;if(t)fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":PUBLIC_KEY,"Authorization":"Bearer "+t}}).catch(()=>{});saveSession(null);showLogin("");});
+  el("resign").addEventListener("click",()=>showLogin(""));
+  window.addEventListener("online",()=>{if(session)load();});
+
+  session=readSession();
+  if(session&&session.refresh_token) start(); else showLogin("");
+})();
+</script>
+</body>
+</html>

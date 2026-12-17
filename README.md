@@ -1,0 +1,1 @@
+Shivaah Packaging — Make to Deliver live dashboard. Reads live Tally data via Supabase (TPIPELINE) using ask_query, same login as the Accounts & Collections dashboard. Single self-contained index.html on GitHub Pages.
