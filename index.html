@@ -11,6 +11,7 @@
     --amber-ink:#9a5a1a; --ok:#0f7d72; --warn:#b4731a;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
   /* login */
@@ -165,7 +166,7 @@
 (function(){
   const SUPABASE_URL="https://pvixwpksfniwwwktrygw.supabase.co";
   const PUBLIC_KEY="sb_publishable_7sObIkBbeGgJOn7f7LXMbQ_HlIU1cji";
-  const STORE="accounting-dashboard-session";   // shared with Accounts dashboard = one sign-in for both
+  const STORE="mtd-dashboard-session";   // own session, independent of the Accounts dashboard
   const REFRESH_MINUTES=10;
   const el=id=>document.getElementById(id);
   let session=null, timer=null, refreshing=null, everLoaded=false;
@@ -229,7 +230,10 @@
   let MODEL=null, cur="day";
   function build(prod,slit,sales,recent){
     const pdates=prod.map(r=>r.date).sort();
-    const anchor=pdates.length?pdates[pdates.length-1]:null;
+    // anchor the "Daily" view on the latest day that actually finished reels or pouches,
+    // so the headline is never a misleading 0 on a slitting/printing-only day.
+    const outDates=prod.filter(r=>isM(r.unit)||(r.proc==="SJ-QC & FINISHING PROCESS"&&isP(r.unit))).map(r=>r.date).sort();
+    const anchor=outDates.length?outDates[outDates.length-1]:(pdates.length?pdates[pdates.length-1]:null);
     const a=anchor?new Date(anchor+"T00:00:00Z"):new Date();
     const wkStart=new Date(a); wkStart.setUTCDate(a.getUTCDate()-6);
     const wk=wkStart.toISOString().slice(0,10), mo=anchor?anchor.slice(0,7):"";
@@ -289,7 +293,7 @@
       status("Live · updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));
       clearInterval(timer); timer=setInterval(load,REFRESH_MINUTES*60000);
     }catch(e){
-      if(/sign in/i.test(e.message)){ if(everLoaded) showBanner(); else showLogin(e.message); }
+      if(/sign in/i.test(e.message)) showLogin(e.message||"Please sign in again.");
       else status(e.message,true);
     }
   }
