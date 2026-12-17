@@ -15,25 +15,17 @@
   [hidden]{display:none!important}
   body{margin:0;background:var(--page);color:var(--ink);
     font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-  /* login */
   .login{max-width:390px;margin:13vh auto 0;padding:30px;background:var(--card);
-    border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:14px;
-    box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .login .lg{width:34px;height:34px;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
   .login h1{margin:0;font-size:21px} .login p{margin:0;color:var(--muted);font-size:14px}
   .field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
   .input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
   .submit{font:inherit;font-weight:700;padding:11px;border:0;border-radius:9px;background:var(--teal);color:#fff;cursor:pointer}
   .bad{color:#b4402a;font-size:13px;margin:0}
-  /* top bar */
-  .topbar{background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;gap:18px;
-    padding:12px 26px;font-size:14px;flex-wrap:wrap}
+  .topbar{background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;gap:18px;padding:12px 26px;font-size:14px;flex-wrap:wrap}
   .logo{width:26px;height:26px;border-radius:7px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
   .brand{font-weight:700}.topbar .ct{color:var(--muted)}
-  .nav{display:flex;gap:4px;flex-wrap:wrap}
-  .nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:13.5px}
-  .nav a.on{background:#fff;color:var(--ink);font-weight:600;border:1px solid var(--line)}
-  .nav a.link{color:var(--teal-d)}
   .topbar .note{margin-left:auto;font-size:11.5px;color:var(--muted);text-align:right}
   .topbar .st{font-family:var(--mono);font-size:11px;color:var(--muted)}
   .topbar .st.err{color:#b4402a}
@@ -48,17 +40,46 @@
   .sub{font-family:var(--mono);color:var(--muted);font-size:12.5px;margin-top:14px}
   .sub b{color:var(--teal-d);font-weight:500}
   .toggle{display:inline-flex;background:#ece7db;border-radius:11px;padding:4px}
-  .toggle button{border:0;background:transparent;padding:8px 18px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+  .toggle button{border:0;background:transparent;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
   .toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:24px}
+  /* custom date controls */
+  .cd{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:20px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .cd-modes{display:inline-flex;background:#ece7db;border-radius:9px;padding:3px}
+  .cd-m{border:0;background:transparent;padding:7px 14px;border-radius:7px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+  .cd-m.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .cd label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .cd input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .cd-show{font:inherit;font-size:14px;font-weight:700;padding:9px 20px;border:0;border-radius:8px;background:var(--teal);color:#fff;cursor:pointer}
+  .cd-msg{font-family:var(--mono);font-size:12px;color:var(--muted)} .cd-msg.bad{color:#b4402a}
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:22px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
   .card.alert{background:var(--alert-bg);border-color:var(--alert-br)}
+  .card.click{cursor:pointer;transition:border-color .12s,box-shadow .12s;position:relative}
+  .card.click:hover{border-color:var(--teal);box-shadow:0 2px 8px rgba(15,125,114,.1)}
+  .card.on{border-color:var(--teal);box-shadow:0 2px 10px rgba(15,125,114,.16)}
+  .card.click::after{content:"›";position:absolute;top:12px;right:13px;color:var(--muted);font-size:17px;line-height:1}
+  .card.on::after{content:"⌄";color:var(--teal)}
   .card .k{font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;font-size:10.5px;color:var(--muted)}
   .card.alert .k{color:var(--alert-ink)}
   .card .v{font-family:var(--mono);font-size:26px;font-weight:700;margin:9px 0 3px;letter-spacing:-1px}
   .card .u{font-size:13px;font-weight:600;color:var(--muted);margin-left:1px}
   .card .f{font-size:12.5px;color:var(--muted)}.card.alert .f{color:var(--alert-ink)}
   .pill{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:4px;background:#f1e3cd;color:var(--alert-ink);border:1px solid var(--alert-br);vertical-align:middle;margin-left:5px}
+  /* drill-down detail */
+  .detail{margin-top:15px;background:#fff;border:1px solid var(--teal);border-radius:14px;padding:18px 20px;box-shadow:0 2px 12px rgba(15,125,114,.1)}
+  .detail-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .detail-hd .t{font-size:16px;font-weight:800}
+  .detail-hd .t small{font-family:var(--mono);font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
+  .detail-close{border:0;background:transparent;font:inherit;font-size:13px;color:var(--teal-d);cursor:pointer;text-decoration:underline}
+  .tbl-wrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+  table.tbl th{position:sticky;top:0;background:#f6f4ef;text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line)}
+  table.tbl td{padding:9px 12px;border-bottom:1px solid #f0ece2}
+  table.tbl td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl tfoot td{font-weight:800;background:#faf8f3}
+  .detail .empty{color:var(--muted);font-size:13.5px;padding:6px 2px}
+  .detail .notebox{font-size:14px;line-height:1.55;color:var(--alert-ink);background:var(--alert-bg);border:1px dashed var(--alert-br);border-radius:10px;padding:14px 16px}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
   .panel.assume{border-style:dashed;border-color:var(--alert-br)}
@@ -115,22 +136,40 @@
         <button data-w="day" class="on">Daily</button>
         <button data-w="week">Weekly</button>
         <button data-w="month">Monthly</button>
+        <button data-w="custom">Custom</button>
       </div>
     </div>
-    <div class="sub">Production journals · Tally stock · roll/batch traceability · sales dispatch &nbsp;·&nbsp; <b>reviewed with Govind and Sajal</b></div>
+    <div class="sub">Production journals · Tally stock · roll/batch traceability · sales dispatch &nbsp;·&nbsp; <b>tap any number to see the detail</b></div>
+
+    <div class="cd" id="cd" hidden>
+      <div class="cd-modes">
+        <button class="cd-m on" id="cd-single">Single day</button>
+        <button class="cd-m" id="cd-range">Date range</button>
+      </div>
+      <label id="cd-s-wrap">Day<input type="date" id="cd-single-d"></label>
+      <label id="cd-f-wrap" hidden>From<input type="date" id="cd-from"></label>
+      <label id="cd-t-wrap" hidden>To<input type="date" id="cd-to"></label>
+      <button class="cd-show" id="cd-show">Show</button>
+      <span class="cd-msg" id="cd-msg"></span>
+    </div>
 
     <div class="cards">
-      <div class="card"><div class="k">Metres produced</div>
+      <div class="card click" data-tile="metres"><div class="k">Metres produced</div>
         <div class="v"><span id="c-metres">—</span><span class="u">m</span></div>
         <div class="f">Target 20,000 m <span class="pill">ASSUMED</span></div></div>
-      <div class="card"><div class="k">Orders dispatched</div>
+      <div class="card click" data-tile="dispatched"><div class="k">Orders dispatched</div>
         <div class="v" id="c-disp">—</div><div class="f" id="c-dispv">Invoices mailed</div></div>
-      <div class="card alert"><div class="k">Waiting for dispatch</div>
+      <div class="card alert click" data-note="waiting"><div class="k">Waiting for dispatch</div>
         <div class="v">23</div><div class="f">4 past promised date <span class="pill">ASSUMED</span></div></div>
-      <div class="card"><div class="k">Jumbo rolls opened</div>
+      <div class="card click" data-tile="jumbos"><div class="k">Jumbo rolls opened</div>
         <div class="v" id="c-jumbos">—</div><div class="f">Traced to <span id="c-cutlots">—</span> cut lots</div></div>
-      <div class="card alert"><div class="k">Below reorder level</div>
+      <div class="card alert click" data-note="reorder"><div class="k">Below reorder level</div>
         <div class="v">2</div><div class="f">Reorder levels from Manish sheet <span class="pill">ASSUMED</span></div></div>
+    </div>
+
+    <div class="detail" id="detail" hidden>
+      <div class="detail-hd"><span class="t" id="detail-title"></span><button class="detail-close" id="detail-close">close ✕</button></div>
+      <div id="detail-body"></div>
     </div>
 
     <div class="cols">
@@ -171,13 +210,13 @@
   const SUPABASE_URL="https://pvixwpksfniwwwktrygw.supabase.co";
   const PUBLIC_KEY="sb_publishable_7sObIkBbeGgJOn7f7LXMbQ_HlIU1cji";
   const STORE="mtd-dashboard-session";
-  const REFRESH_MINUTES=10;
+  const REFRESH_MINUTES=10, MIN_DATE="2026-04-01";
   const el=id=>document.getElementById(id);
-  let session=null, timer=null, refreshing=null, everLoaded=false;
+  let session=null, timer=null, refreshing=null;
   const saveSession=s=>{session=s;try{s?localStorage.setItem(STORE,JSON.stringify(s)):localStorage.removeItem(STORE);}catch(e){}};
   const readSession=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"null");}catch(e){return null;}};
 
-  async function auth(grant,body){
+  async function authReq(grant,body){
     const res=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type="+grant,{method:"POST",
       headers:{"apikey":PUBLIC_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
     const j=await res.json().catch(()=>({}));
@@ -188,7 +227,7 @@
     if(!session) throw new Error("Please sign in again.");
     if(Date.now()>session.expires_at-60000){
       if(!refreshing){const rt=session.refresh_token;
-        refreshing=auth("refresh_token",{refresh_token:rt}).then(s=>{saveSession(s);})
+        refreshing=authReq("refresh_token",{refresh_token:rt}).then(s=>{saveSession(s);})
           .catch(()=>{saveSession(null);throw new Error("Please sign in again.");}).finally(()=>{refreshing=null;});}
       await refreshing;}
     if(!session) throw new Error("Please sign in again.");
@@ -209,99 +248,192 @@
   function status(t,bad){el("status").textContent=t;el("status").classList.toggle("err",!!bad);}
 
   const TODAY="(now() AT TIME ZONE 'Asia/Kolkata')::date";
-  const Q={
-    prod:"SELECT to_char(l.date,'YYYY-MM-DD') AS date, l.voucher_type AS proc, coalesce(s.base_unit,'?') AS unit, round(sum(l.qty)::numeric,1) AS qty "+
-         "FROM tally_x_batch_lines l LEFT JOIN tally_stock_position s ON s.stock_item=l.stock_item AND s.company_id=l.company_id "+
-         "WHERE l.voucher_type LIKE 'SJ-%' AND l.direction='in' AND lower(l.stock_item) NOT LIKE '%wastage%' "+
-         "AND l.date > "+TODAY+" - 45 AND l.date <= "+TODAY+" GROUP BY 1,2,3 ORDER BY 1 DESC",
-    slit:"SELECT to_char(l.date,'YYYY-MM-DD') AS date, l.voucher_guid AS vg, l.direction, l.batch, l.stock_item, round(l.qty::numeric,0) AS qty "+
-         "FROM tally_x_batch_lines l WHERE l.voucher_type='SJ-SLITTING PROCESS' AND l.batch IS NOT NULL AND l.batch<>'Primary Batch' "+
-         "AND l.date > "+TODAY+" - 45 AND l.date <= "+TODAY+" ORDER BY 1 DESC",
-    sales:"SELECT to_char(date,'YYYY-MM-DD') AS date, voucher_number, round(abs(amount)::numeric,0) AS amt "+
-         "FROM tally_vouchers_v WHERE voucher_type='Sales' AND is_cancelled IS NOT TRUE "+
-         "AND date > "+TODAY+" - 45 AND date <= "+TODAY+" ORDER BY 1 DESC"
+  // --- query builders (cond = the WHERE date clause) ---
+  const qProd=cond=>"SELECT to_char(l.date,'YYYY-MM-DD') AS date, l.voucher_type AS proc, coalesce(s.base_unit,'?') AS unit, round(sum(l.qty)::numeric,1) AS qty "+
+    "FROM tally_x_batch_lines l LEFT JOIN tally_stock_position s ON s.stock_item=l.stock_item AND s.company_id=l.company_id "+
+    "WHERE l.voucher_type LIKE 'SJ-%' AND l.direction='in' AND lower(l.stock_item) NOT LIKE '%wastage%' AND "+cond+" GROUP BY 1,2,3 ORDER BY 1 DESC";
+  const qSlit=cond=>"SELECT to_char(l.date,'YYYY-MM-DD') AS date, l.voucher_guid AS vg, l.direction, l.batch, l.stock_item, round(l.qty::numeric,0) AS qty "+
+    "FROM tally_x_batch_lines l WHERE l.voucher_type='SJ-SLITTING PROCESS' AND l.batch IS NOT NULL AND l.batch<>'Primary Batch' AND "+cond+" ORDER BY 1 DESC";
+  const qSales=cond=>"SELECT to_char(date,'YYYY-MM-DD') AS date, voucher_number, round(abs(amount)::numeric,0) AS amt "+
+    "FROM tally_vouchers_v WHERE voucher_type='Sales' AND is_cancelled IS NOT TRUE AND "+cond+" ORDER BY 1 DESC";
+  const last45="l.date > "+TODAY+" - 45 AND l.date <= "+TODAY;
+  const last45s="date > "+TODAY+" - 45 AND date <= "+TODAY;
+  const betw=(s,e)=>"l.date BETWEEN DATE '"+s+"' AND DATE '"+e+"'";
+  const betwS=(s,e)=>"date BETWEEN DATE '"+s+"' AND DATE '"+e+"'";
+
+  // --- drill-down detail queries (per tile, bounded to the active window) ---
+  const detailSql={
+    metres:(s,e)=>"SELECT to_char(l.date,'YYYY-MM-DD') AS date, l.stock_item AS item, coalesce(nullif(l.batch,'Primary Batch'),'') AS batch, round(l.qty::numeric,0) AS metres "+
+      "FROM tally_x_batch_lines l JOIN tally_stock_position s ON s.stock_item=l.stock_item AND s.company_id=l.company_id "+
+      "WHERE l.voucher_type LIKE 'SJ-%' AND l.direction='in' AND (s.base_unit ILIKE '%mtr%' OR s.base_unit ILIKE '%met%') AND l.qty>0 AND "+betw(s,e)+" ORDER BY l.date DESC, metres DESC",
+    dispatched:(s,e)=>"SELECT to_char(date,'YYYY-MM-DD') AS date, party_ledger AS party, coalesce(voucher_number,'') AS invoice, round(abs(amount)::numeric,0) AS amount "+
+      "FROM tally_vouchers_v WHERE voucher_type='Sales' AND is_cancelled IS NOT TRUE AND "+betwS(s,e)+" ORDER BY date DESC, abs(amount) DESC",
+    jumbos:(s,e)=>"SELECT o.batch AS roll, o.stock_item AS material, round(o.qty::numeric,0) AS length, "+
+      "(SELECT count(DISTINCT i.batch) FROM tally_x_batch_lines i WHERE i.voucher_guid=o.voucher_guid AND i.direction='in' AND i.batch IS NOT NULL) AS lots "+
+      "FROM tally_x_batch_lines o WHERE o.voucher_type='SJ-SLITTING PROCESS' AND o.direction='out' AND o.batch IS NOT NULL AND o.batch<>'Primary Batch' AND "+betw(s,e)+" ORDER BY o.date DESC"
+  };
+  const detailCols={
+    metres:[["date","Date","short"],["item","Item","text"],["batch","Batch","text"],["metres","Metres","m"]],
+    dispatched:[["date","Date","short"],["party","Party","text"],["invoice","Invoice no.","text"],["amount","Amount","inr"]],
+    jumbos:[["roll","Roll","text"],["material","Material","text"],["length","Length","m"],["lots","Cut lots","num"]]
+  };
+  const detailTitle={metres:"Every production run",dispatched:"Every dispatch invoice",jumbos:"Jumbo rolls → cut lots"};
+  const detailTotal={metres:"metres",dispatched:"amount",jumbos:"lots"};
+  const noteText={
+    waiting:"\"Waiting for dispatch\" is an assumed figure for now. Tally has no sales-order / delivery-note book yet, so there's no list of orders still to go out. Once Shivaah shares the order sheet (buyer, item, qty, promised date), this box and the late-dispatch list become live.",
+    reorder:"\"Below reorder level\" is assumed. We don't yet have each material's reorder level and days-of-cover. Share Manish's reorder sheet (item, reorder level, lead time) and this turns into a live stock-cover alert."
   };
 
   const isM=u=>/mtr|meter|metre/i.test(u), isP=u=>/^(pcs|nos|pc)$/i.test(u), isK=u=>/kg|grm/i.test(u), isR=u=>/reel/i.test(u);
   const PNAME={"SJ-SLITTING PROCESS":"Slitting","SJ-PRINTING PROCESS":"Printing","SJ-POUCHING PROCESS":"Pouching","SJ-QC & FINISHING PROCESS":"QC & Finishing"};
   const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN"), num=n=>Math.round(Number(n||0)).toLocaleString("en-IN");
   const fmt=d=>{try{return new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});}catch(e){return d;}};
+  const shortD=d=>{try{return new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});}catch(e){return d;}};
+  const fmtCell=(v,f)=>f==="inr"?inr(v):f==="num"?num(v):f==="m"?(num(v)+" m"):f==="short"?shortD(v):(v==null?"":String(v));
+
+  function computeBucket(P,SL,S){
+    const metres=P.filter(r=>isM(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+    const byline=[];
+    for(const pk of Object.keys(PNAME)){
+      const rows=P.filter(r=>r.proc===pk); if(!rows.length) continue;
+      const kg=rows.filter(r=>isK(r.unit)).reduce((s,r)=>s+ +r.qty,0), pc=rows.filter(r=>isP(r.unit)).reduce((s,r)=>s+ +r.qty,0),
+            mt=rows.filter(r=>isM(r.unit)).reduce((s,r)=>s+ +r.qty,0), re=rows.filter(r=>isR(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+      const parts=[]; if(mt)parts.push(num(mt)+" m"); if(pc)parts.push(num(pc)+" pcs"); if(re)parts.push(num(re)+" reels"); if(kg)parts.push(num(kg)+" kg");
+      byline.push([PNAME[pk],parts.join(" · ")||"—"]);
+    }
+    const jumbos=new Set(SL.filter(r=>r.direction==="out").map(r=>r.batch)).size;
+    const cutlots=new Set(SL.filter(r=>r.direction==="in").map(r=>r.batch)).size;
+    const byV={};
+    for(const r of SL){ (byV[r.vg]=byV[r.vg]||{outs:[],ins:0,date:r.date}); if(r.direction==="out")byV[r.vg].outs.push(r); else byV[r.vg].ins++; }
+    const jl=[]; const seen=new Set();
+    Object.values(byV).sort((a,b)=>b.date<a.date?-1:1).forEach(v=>{v.outs.forEach(o=>{if(seen.has(o.batch)||jl.length>=5)return;seen.add(o.batch);jl.push([o.batch,o.stock_item,v.ins]);});});
+    return {metres,byline,jumbos,cutlots,jl,dispatched:new Set(S.map(r=>r.voucher_number)).size,dispVal:S.reduce((s,r)=>s+ +r.amt,0)};
+  }
 
   let MODEL=null, cur="day";
   function build(prod,slit,sales){
-    const pdates=prod.map(r=>r.date).sort();
     const outDates=prod.filter(r=>isM(r.unit)||(r.proc==="SJ-QC & FINISHING PROCESS"&&isP(r.unit))).map(r=>r.date).sort();
+    const pdates=prod.map(r=>r.date).sort();
     const anchor=outDates.length?outDates[outDates.length-1]:(pdates.length?pdates[pdates.length-1]:null);
     const a=anchor?new Date(anchor+"T00:00:00Z"):new Date();
     const wkStart=new Date(a); wkStart.setUTCDate(a.getUTCDate()-6);
-    const wk=wkStart.toISOString().slice(0,10), mo=anchor?anchor.slice(0,7):"";
-    const inWin={day:d=>d===anchor, week:d=>d>=wk&&d<=anchor, month:d=>d.slice(0,7)===mo};
+    const wk=wkStart.toISOString().slice(0,10), moS=anchor?anchor.slice(0,7)+"-01":"";
+    const mo=anchor?anchor.slice(0,7):"";
+    const inWin={day:d=>d===anchor,week:d=>d>=wk&&d<=anchor,month:d=>d.slice(0,7)===mo};
     const monName=anchor?new Date(anchor+"T00:00:00Z").toLocaleDateString("en-GB",{month:"long",timeZone:"UTC"}):"";
-    const whenTxt={day:anchor?(" on "+fmt(anchor)):"", week:" this week", month:anchor?(" in "+monName):""};
-    const M={};
+    const M={},win={},label={},when={};
     for(const w of ["day","week","month"]){
-      const P=prod.filter(r=>inWin[w](r.date));
-      const metres=P.filter(r=>isM(r.unit)).reduce((s,r)=>s+ +r.qty,0);
-      const byline=[];
-      for(const pk of Object.keys(PNAME)){
-        const rows=P.filter(r=>r.proc===pk); if(!rows.length) continue;
-        const kg=rows.filter(r=>isK(r.unit)).reduce((s,r)=>s+ +r.qty,0), pc=rows.filter(r=>isP(r.unit)).reduce((s,r)=>s+ +r.qty,0),
-              mt=rows.filter(r=>isM(r.unit)).reduce((s,r)=>s+ +r.qty,0), re=rows.filter(r=>isR(r.unit)).reduce((s,r)=>s+ +r.qty,0);
-        const parts=[]; if(mt)parts.push(num(mt)+" m"); if(pc)parts.push(num(pc)+" pcs"); if(re)parts.push(num(re)+" reels"); if(kg)parts.push(num(kg)+" kg");
-        byline.push([PNAME[pk],parts.join(" · ")||"—"]);
-      }
-      const sl=slit.filter(r=>inWin[w](r.date));
-      const jumbos=new Set(sl.filter(r=>r.direction==="out").map(r=>r.batch)).size;
-      const cutlots=new Set(sl.filter(r=>r.direction==="in").map(r=>r.batch)).size;
-      const S=sales.filter(r=>inWin[w](r.date));
-      M[w]={metres,byline,jumbos,cutlots,when:whenTxt[w],dispatched:new Set(S.map(r=>r.voucher_number)).size,dispVal:S.reduce((s,r)=>s+ +r.amt,0)};
+      M[w]=computeBucket(prod.filter(r=>inWin[w](r.date)),slit.filter(r=>inWin[w](r.date)),sales.filter(r=>inWin[w](r.date)));
     }
-    // jumbo list with lots: group slit by voucher, out=jumbo, in-count=cut lots
-    const byV={};
-    for(const r of slit){ (byV[r.vg]=byV[r.vg]||{outs:[],ins:0,date:r.date}); if(r.direction==="out")byV[r.vg].outs.push(r); else byV[r.vg].ins++; }
-    const jl=[]; const seen=new Set();
-    Object.values(byV).sort((a,b)=>b.date<a.date?-1:1).forEach(v=>{
-      v.outs.forEach(o=>{ if(seen.has(o.batch)||jl.length>=4)return; seen.add(o.batch);
-        jl.push([o.batch,o.stock_item,v.ins]); }); });
-    MODEL={M,anchor,jl};
-    el("foot").innerHTML="Live figures read from Shivaah Packaging's Tally (synced to Supabase). Production entries currently run to "+(anchor||"—")+"; sales invoices current to today. Boxes marked ASSUMED have no source in Tally yet.";
-    el("jumbo-list").innerHTML=jl.length?jl.map(([b,it,lots])=>`<div class="row"><div><div class="name">${b}</div><div class="meta">${it}</div></div><div class="right"><div class="amt">${lots} lots</div></div></div>`).join(""):'<p class="skel">No slitting runs in range.</p>';
+    win.day=[anchor,anchor]; win.week=[wk,anchor]; win.month=[moS,anchor];
+    label.day=anchor?("as of "+fmt(anchor)):""; label.week=anchor?(shortD(wk)+" – "+shortD(anchor)):""; label.month=anchor?(monName):"";
+    when.day=anchor?(" on "+fmt(anchor)):""; when.week=" this week"; when.month=anchor?(" in "+monName):"";
+    MODEL={M,win,label,when,anchor};
+    el("foot").innerHTML="Live figures read from Shivaah Packaging's Tally (synced to Supabase). Production entries currently run to "+(anchor||"—")+"; sales invoices current to today. Boxes marked ASSUMED have no source in Tally yet. Tap a number to see the rows behind it.";
     el("late-list").innerHTML=[["Nav Bharat Agencies","Medical grade flat pouch · 30×45 cm · 60,000 pcs","2 days late"],["Biorad Medisys","Gusset reel · 15 cm · 120 reels","1 day late"],["SRS Sterisure","Tyvek flat reel · 10 cm × 70 m · 80 reels","1 day late"],["Joja Surgical","Self-seal pouch · 90×250 mm · 40,000 pcs","1 day late"]].map(([n,m,l])=>`<div class="row"><div><div class="name">${n}</div><div class="meta">${m}</div></div><div class="right"><span class="late">${l}</span><button class="btn">Update buyer</button></div></div>`).join("");
-    draw(cur);
+    draw("day");
   }
-  function draw(w){
-    cur=w; if(!MODEL) return; const d=MODEL.M[w];
-    el("hl-metres").textContent=num(d.metres); el("hl-when").textContent=d.when;
+
+  function draw(view){
+    cur=view; closeDetail();
+    document.querySelectorAll(".toggle button").forEach(x=>x.classList.toggle("on",x.dataset.w===view));
+    el("cd").hidden=view!=="custom";
+    if(view==="custom" && (!MODEL||!MODEL.M.custom)){ clearTiles(); el("eyebrow").textContent="MAKE TO DELIVER · CUSTOM"; return; }
+    const d=MODEL.M[view]; if(!d){clearTiles();return;}
+    el("hl-metres").textContent=num(d.metres); el("hl-when").textContent=MODEL.when[view]||"";
     el("c-metres").textContent=num(d.metres);
     el("c-disp").textContent=d.dispatched; el("c-dispv").textContent=inr(d.dispVal)+" invoiced";
     el("c-jumbos").textContent=d.jumbos; el("c-cutlots").textContent=d.cutlots;
-    el("eyebrow").textContent="MAKE TO DELIVER"+(MODEL.anchor?(" · AS OF "+fmt(MODEL.anchor).toUpperCase()):"");
+    el("eyebrow").textContent="MAKE TO DELIVER"+(MODEL.label[view]?(" · "+MODEL.label[view].toUpperCase()):"");
     el("byline").innerHTML=d.byline.length?d.byline.map(([n,v])=>`<div class="row"><div class="name">${n}</div><div class="right"><div class="amt">${v}</div></div></div>`).join(""):'<p class="skel">No production entries in this range.</p>';
+    el("jumbo-list").innerHTML=d.jl.length?d.jl.map(([b,it,lots])=>`<div class="row"><div><div class="name">${b}</div><div class="meta">${it}</div></div><div class="right"><div class="amt">${lots} lots</div></div></div>`).join(""):'<p class="skel">No slitting runs in range.</p>';
     const tp=[];
-    tp.push(`Produced ${num(d.metres)} m of reel${d.when.trim()?" "+d.when.trim():""} against a 20,000 m/day target (target assumed).`);
+    tp.push(`Produced ${num(d.metres)} m of reel${(MODEL.when[view]||"").trim()?" "+(MODEL.when[view]).trim():""} against a 20,000 m/day target (target assumed).`);
     tp.push(`${d.dispatched} invoices dispatched, worth ${inr(d.dispVal)}.`);
     if(d.jumbos) tp.push(`${d.jumbos} jumbo roll${d.jumbos>1?"s":""} opened, traced to ${d.cutlots} cut lots.`);
     tp.push(`Promised-delivery dates aren't in Tally yet, so "waiting for dispatch" and "late dispatches" are assumed until the order sheet arrives.`);
     el("tp-list").innerHTML=tp.map((t,i)=>`<div class="item"><span class="n">${i+1}</span><span>${t}</span></div>`).join("");
   }
+  function clearTiles(){
+    ["hl-metres","c-metres","c-disp","c-jumbos","c-cutlots"].forEach(i=>el(i).textContent="—");
+    el("hl-when").textContent=""; el("c-dispv").textContent="Invoices mailed";
+    el("byline").innerHTML='<p class="skel">Pick a date above and press Show.</p>';
+    el("jumbo-list").innerHTML='<p class="skel">Pick a date above and press Show.</p>';
+    el("tp-list").innerHTML='<p class="skel">Pick a date above and press Show.</p>';
+  }
+
+  // --- drill-down ---
+  let activeCard=null;
+  function closeDetail(){el("detail").hidden=true;el("detail-body").replaceChildren();if(activeCard){activeCard.classList.remove("on");activeCard=null;}}
+  function renderTable(type,rows){
+    const cols=detailCols[type], tot=detailTotal[type];
+    if(!rows.length) return '<p class="empty">Nothing in this window.</p>';
+    let sum=0; rows.forEach(r=>{sum+= +(r[tot]||0);});
+    const head="<tr>"+cols.map(c=>`<th${/inr|num|m/.test(c[2])?' style="text-align:right"':''}>${c[1]}</th>`).join("")+"</tr>";
+    const body=rows.map(r=>"<tr>"+cols.map(c=>{const isn=/inr|num|m/.test(c[2]);return `<td${isn?' class="num"':''}>${fmtCell(r[c[0]],c[2])}</td>`;}).join("")+"</tr>").join("");
+    const totFmt=cols.find(c=>c[0]===tot)[2];
+    const foot="<tr>"+cols.map((c,i)=>i===0?`<td>Total · ${rows.length} rows</td>`:(c[0]===tot?`<td class="num">${fmtCell(sum,totFmt)}</td>`:"<td></td>")).join("")+"</tr>";
+    return `<div class="tbl-wrap"><table class="tbl"><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>`;
+  }
+  async function openTile(card){
+    const type=card.dataset.tile, note=card.dataset.note;
+    if(activeCard===card){closeDetail();return;}
+    closeDetail(); activeCard=card; card.classList.add("on");
+    const det=el("detail"), body=el("detail-body"), title=el("detail-title");
+    det.hidden=false;
+    if(note){ title.textContent="Why this is assumed"; body.innerHTML=`<div class="notebox">${noteText[note]}</div>`; return; }
+    const w=(MODEL&&MODEL.win[cur]); if(!w||!w[0]){ title.textContent=detailTitle[type]; body.innerHTML='<p class="empty">Pick a date first.</p>'; return; }
+    title.innerHTML=detailTitle[type]+` <small>${w[0]===w[1]?shortD(w[0]):(shortD(w[0])+" – "+shortD(w[1]))}</small>`;
+    body.innerHTML='<p class="empty">Reading from Tally…</p>';
+    try{ const rows=await ask(detailSql[type](w[0],w[1])); if(activeCard!==card)return; body.innerHTML=renderTable(type,rows); }
+    catch(e){ if(activeCard===card) body.innerHTML='<p class="empty">Could not load: '+(e.message||"error")+'</p>'; }
+  }
+
+  // --- custom date ---
+  function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function initCustom(){
+    const single=el("cd-single-d"),from=el("cd-from"),to=el("cd-to"),msg=el("cd-msg");
+    const t=todayStr();[single,from,to].forEach(i=>{i.min=MIN_DATE;i.max=t;});
+    single.value=t; from.value=t.slice(0,7)+"-01"; to.value=t; let mode="single";
+    const setMode=m=>{mode=m;const sg=m==="single";el("cd-s-wrap").hidden=!sg;el("cd-f-wrap").hidden=sg;el("cd-t-wrap").hidden=sg;
+      el("cd-single").classList.toggle("on",sg);el("cd-range").classList.toggle("on",!sg);msg.textContent="";};
+    el("cd-single").onclick=()=>setMode("single"); el("cd-range").onclick=()=>setMode("range");
+    const setMsg=(t,bad)=>{msg.textContent=t||"";msg.classList.toggle("bad",!!bad);};
+    el("cd-show").onclick=async()=>{
+      let s,e; if(mode==="single"){s=e=single.value;}else{s=from.value;e=to.value;}
+      if(!s||!e){setMsg("Pick a date.",true);return;} if(s>e){setMsg("From must be on or before To.",true);return;} if(e>t){setMsg("That date is in the future.",true);return;}
+      el("cd-show").disabled=true; setMsg("Reading from Tally…");
+      try{
+        const [P,SL,S]=await Promise.all([ask(qProd(betw(s,e))),ask(qSlit(betw(s,e))),ask(qSales(betwS(s,e)))]);
+        const b=computeBucket(P,SL,S);
+        MODEL.M.custom=b; MODEL.win.custom=[s,e];
+        MODEL.label.custom=(s===e)?fmt(s):(shortD(s)+" – "+shortD(e));
+        MODEL.when.custom=(s===e)?(" on "+fmt(s)):(" · "+shortD(s)+"–"+shortD(e));
+        draw("custom"); setMsg("");
+      }catch(err){ setMsg((err&&err.message)||"That did not load.",true); }
+      finally{ el("cd-show").disabled=false; }
+    };
+  }
 
   async function load(){
     try{
       status("Loading live data…");
-      const [prod,slit,sales]=await Promise.all([ask(Q.prod),ask(Q.slit),ask(Q.sales)]);
+      const [prod,slit,sales]=await Promise.all([ask(qProd(last45)),ask(qSlit(last45)),ask(qSales(last45s))]);
       el("login").hidden=true; el("app").hidden=false;
-      build(prod,slit,sales); everLoaded=true;
+      build(prod,slit,sales);
       status("Live · updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));
       clearInterval(timer); timer=setInterval(load,REFRESH_MINUTES*60000);
     }catch(e){ if(/sign in/i.test(e.message)) showLogin(e.message||"Please sign in again."); else status(e.message,true); }
   }
   function start(){ el("login").hidden=true; el("app").hidden=false; load(); }
 
-  document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>{
-    document.querySelectorAll(".toggle button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); draw(b.dataset.w);});
+  document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>draw(b.dataset.w));
+  document.querySelectorAll("[data-tile],[data-note]").forEach(c=>c.addEventListener("click",()=>openTile(c)));
+  el("detail-close").addEventListener("click",closeDetail);
+  initCustom();
   el("login").addEventListener("submit",async ev=>{ev.preventDefault();const btn=el("ls");btn.disabled=true;el("lerr").hidden=true;
     try{const name=el("le").value.trim().toLowerCase();
-      saveSession(await auth("password",{email:name.includes("@")?name:name+"@people.tallydata.invalid",password:el("lp").value.trim()}));
+      saveSession(await authReq("password",{email:name.includes("@")?name:name+"@people.tallydata.invalid",password:el("lp").value.trim()}));
       el("lp").value=""; start();
     }catch(e){el("lerr").textContent=e.message;el("lerr").hidden=false;}finally{btn.disabled=false;}});
   el("signout").addEventListener("click",()=>{const t=session&&session.access_token;if(t)fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":PUBLIC_KEY,"Authorization":"Bearer "+t}}).catch(()=>{});saveSession(null);showLogin("");});
