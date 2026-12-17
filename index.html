@@ -197,7 +197,7 @@
     </div>
 
     <div class="legend">
-      <span><span class="dot liv"></span>Live from your Tally (via Supabase)</span>
+      <span><span class="dot liv"></span>Live from your Tally</span>
       <span><span class="dot ass"></span>Assumed for now — we're collecting the real data from you</span>
     </div>
     <div class="foot" id="foot"></div>
@@ -329,7 +329,7 @@
     label.day=anchor?("as of "+fmt(anchor)):""; label.week=anchor?(shortD(wk)+" – "+shortD(anchor)):""; label.month=anchor?(monName):"";
     when.day=anchor?(" on "+fmt(anchor)):""; when.week=" this week"; when.month=anchor?(" in "+monName):"";
     MODEL={M,win,label,when,anchor};
-    el("foot").innerHTML="Live figures read from Shivaah Packaging's Tally (synced to Supabase). Production entries currently run to "+(anchor||"—")+"; sales invoices current to today. Boxes marked ASSUMED have no source in Tally yet. Tap a number to see the rows behind it.";
+    el("foot").innerHTML="Live figures read from Shivaah Packaging's Tally. Production entries currently run to "+(anchor||"—")+"; sales invoices current to today. Boxes marked ASSUMED have no source in Tally yet. Tap a number to see the rows behind it.";
     el("late-list").innerHTML=[["Nav Bharat Agencies","Medical grade flat pouch · 30×45 cm · 60,000 pcs","2 days late"],["Biorad Medisys","Gusset reel · 15 cm · 120 reels","1 day late"],["SRS Sterisure","Tyvek flat reel · 10 cm × 70 m · 80 reels","1 day late"],["Joja Surgical","Self-seal pouch · 90×250 mm · 40,000 pcs","1 day late"]].map(([n,m,l])=>`<div class="row"><div><div class="name">${n}</div><div class="meta">${m}</div></div><div class="right"><span class="late">${l}</span><button class="btn">Update buyer</button></div></div>`).join("");
     draw("day");
   }
