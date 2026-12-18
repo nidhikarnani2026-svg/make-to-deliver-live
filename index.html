@@ -96,6 +96,26 @@
   .row .amt.low{color:var(--orange)}
   .late{font-family:var(--mono);color:var(--orange);font-weight:600;font-size:13px}
   .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+  .btn.solid{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .btn.wa{background:#25D366;color:#fff;border-color:#25D366;text-decoration:none;display:inline-block}
+  .resch{font-family:var(--mono);color:var(--teal-d);font-weight:600;font-size:13px}
+  .meta.sm{font-size:11px;margin-top:3px;color:var(--muted)}
+  .row.done{opacity:.6}
+  .modal{position:fixed;inset:0;background:rgba(20,24,28,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal[hidden]{display:none}
+  .modal-card{background:#fff;border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2);max-height:90vh;overflow:auto}
+  .modal-hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .modal-hd .t{font-weight:700;font-size:17px}
+  .m-sub{font-family:var(--mono);font-size:12px;color:var(--muted);margin:6px 0 14px}
+  .m-sec{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+  .m-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .m-ta{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px;line-height:1.5;resize:vertical;color:var(--ink)}
+  .m-row{display:flex;gap:10px;flex-wrap:wrap}
+  .m-row input{border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit}
+  .m-row input[type=text]{flex:1;min-width:160px}
+  .m-btns{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}
+  .m-rem{font-size:12px;color:var(--alert-ink);margin-top:12px;line-height:1.5;background:#fbf1e3;border:1px solid var(--alert-br);border-radius:8px;padding:9px 11px}
+  .m-done{font-family:var(--mono);font-size:12px;color:var(--teal-d);margin-top:10px;min-height:16px}
   .tp{background:var(--blue-bg);border:1px solid var(--blue-br);border-radius:14px;padding:20px 22px;margin-top:15px}
   .tp .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
   .tp h2{font-size:18px;margin:0;font-weight:800}
@@ -165,7 +185,7 @@
       <div class="card click" data-tile="dispatched"><div class="k">Orders dispatched</div>
         <div class="v" id="c-disp">—</div><div class="f" id="c-dispv">Invoices mailed</div></div>
       <div class="card alert click" data-note="waiting"><div class="k">Waiting for dispatch</div>
-        <div class="v">23</div><div class="f">4 past promised date <span class="pill">ASSUMED</span></div></div>
+        <div class="v">23</div><div class="f"><span id="c-latewait">4</span> past promised date <span class="pill">ASSUMED</span></div></div>
       <div class="card click" data-tile="jumbos"><div class="k">Jumbo rolls opened</div>
         <div class="v" id="c-jumbos">—</div><div class="f">Traced to <span id="c-cutlots">—</span> cut lots</div></div>
       <div class="card alert click" data-note="reorder"><div class="k">Below reorder level</div>
@@ -207,6 +227,24 @@
     </div>
     <div class="foot" id="foot"></div>
    </div>
+  </div>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-hd"><span class="t" id="m-title">Update buyer</span><button class="detail-close" id="m-close">close ✕</button></div>
+      <div class="m-sub" id="m-sub"></div>
+      <div class="m-sec">
+        <div class="m-lbl">Message to the buyer</div>
+        <textarea id="m-msg" class="m-ta" rows="5"></textarea>
+        <div class="m-btns"><button class="btn" id="m-copy">Copy message</button><a class="btn wa" id="m-wa" target="_blank" rel="noopener">Open WhatsApp</a></div>
+      </div>
+      <div class="m-sec">
+        <div class="m-lbl">Revised delivery date (if the buyer agreed a new date)</div>
+        <div class="m-row"><input type="date" id="m-date"><input type="text" id="m-note" placeholder="Note, e.g. spoke to buyer, agreed 20 Dec"></div>
+        <div class="m-btns"><button class="btn solid" id="m-save">Save revised date</button><button class="btn" id="m-clear">Clear</button></div>
+        <div class="m-rem">This updates the dashboard only. Please also change this order's due date in the Tally Sales Order, so Tally stays the master record.</div>
+        <div class="m-done" id="m-msgDone"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -344,7 +382,7 @@
     el("fresh").innerHTML='<span class="live"><span class="dot"></span>Live</span>'+
       " · Dispatch to <b>"+fd(lastDispatch)+"</b> · Reel production to <b>"+fd(lastReel)+"</b> · Pouching to <b>"+fd(lastPouch)+"</b>";
     el("foot").innerHTML="Live from Shivaah Packaging's Tally, refreshed automatically. Latest entries in the books — dispatch "+fd(lastDispatch)+", reel production (slitting and printing) "+fd(lastReel)+", pouching (metres) "+fd(lastPouch)+". A date behind today means those journals haven't been entered in Tally yet, not that the feed is down. Boxes marked ASSUMED have no source in Tally. Tap a number to see the rows behind it.";
-    el("late-list").innerHTML=[["Nav Bharat Agencies","Medical grade flat pouch · 30×45 cm · 60,000 pcs","2 days late"],["Biorad Medisys","Gusset reel · 15 cm · 120 reels","1 day late"],["SRS Sterisure","Tyvek flat reel · 10 cm × 70 m · 80 reels","1 day late"],["Joja Surgical","Self-seal pouch · 90×250 mm · 40,000 pcs","1 day late"]].map(([n,m,l])=>`<div class="row"><div><div class="name">${n}</div><div class="meta">${m}</div></div><div class="right"><span class="late">${l}</span><button class="btn">Update buyer</button></div></div>`).join("");
+    renderLate();
     draw("day");
   }
 
@@ -443,11 +481,68 @@
       clearInterval(timer); timer=setInterval(load,REFRESH_MINUTES*60000);
     }catch(e){ if(/sign in/i.test(e.message)) showLogin(e.message||"Please sign in again."); else status(e.message,true); }
   }
+  // --- Late dispatches + Update buyer panel (dashboard overlay; Tally stays master) ---
+  const LATE=[
+    {buyer:"Nav Bharat Agencies", item:"Medical grade flat pouch · 30×45 cm · 60,000 pcs", lateDays:2, phone:""},
+    {buyer:"Biorad Medisys", item:"Gusset reel · 15 cm · 120 reels", lateDays:1, phone:""},
+    {buyer:"SRS Sterisure", item:"Tyvek flat reel · 10 cm × 70 m · 80 reels", lateDays:1, phone:""},
+    {buyer:"Joja Surgical", item:"Self-seal pouch · 90×250 mm · 40,000 pcs", lateDays:1, phone:""}
+  ];
+  const OVR_KEY="mtd-delivery-overrides";
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function getOvr(){try{return JSON.parse(localStorage.getItem(OVR_KEY)||"{}");}catch(e){return {};}}
+  function setOvr(o){try{localStorage.setItem(OVR_KEY,JSON.stringify(o));}catch(e){}}
+  function addDays(base,n){const d=new Date(base+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+  function renderLate(){
+    const today=todayStr(), ovr=getOvr(); let lateCount=0;
+    el("late-list").innerHTML=LATE.map(o=>{
+      const ov=ovr[o.buyer]||{}, resolved=ov.revised&&ov.revised>=today;
+      if(!resolved) lateCount++;
+      const right=resolved
+        ?`<span class="resch">revised to ${shortD(ov.revised)}</span><button class="btn" data-buyer="${esc(o.buyer)}">Edit</button>`
+        :`<span class="late">${o.lateDays} day${o.lateDays>1?"s":""} late</span><button class="btn" data-buyer="${esc(o.buyer)}">Update buyer</button>`;
+      const sub=ov.note?`<div class="meta sm">${esc(ov.note)}</div>`:"";
+      return `<div class="row${resolved?" done":""}"><div><div class="name">${esc(o.buyer)}</div><div class="meta">${esc(o.item)}</div>${sub}</div><div class="right">${right}</div></div>`;
+    }).join("");
+    el("late-list").querySelectorAll("button[data-buyer]").forEach(b=>b.addEventListener("click",()=>openBuyer(b.getAttribute("data-buyer"))));
+    if(el("hl-late")) el("hl-late").textContent=lateCount;
+    if(el("c-latewait")) el("c-latewait").textContent=lateCount;
+  }
+  let mOrder=null;
+  function mBuildMsg(){
+    const o=mOrder; if(!o)return; const due=addDays(todayStr(),-o.lateDays), rev=el("m-date").value;
+    const revTxt=rev?("Revised delivery: "+fmt(rev)+"."):"We will confirm the revised delivery date shortly.";
+    const msg="Hello "+o.buyer+", a quick update on your order ("+o.item+"). It was promised for "+fmt(due)+" and is running a little late. "+revTxt+" Apologies for the delay and thank you for your patience. \u2014 Shivaah Packaging";
+    el("m-msg").value=msg;
+    el("m-wa").href="https://wa.me/"+(o.phone?o.phone.replace(/[^0-9]/g,""):"")+"?text="+encodeURIComponent(msg);
+  }
+  function openBuyer(buyer){
+    const o=LATE.find(x=>x.buyer===buyer); if(!o)return; mOrder=o;
+    const ov=getOvr()[buyer]||{}, due=addDays(todayStr(),-o.lateDays);
+    el("m-title").textContent="Update buyer \u2014 "+o.buyer;
+    el("m-sub").textContent=o.item+" · promised "+fmt(due)+" · "+o.lateDays+" day"+(o.lateDays>1?"s":"")+" late";
+    el("m-date").min=todayStr(); el("m-date").value=ov.revised||""; el("m-note").value=ov.note||"";
+    el("m-msgDone").textContent=""; mBuildMsg(); el("modal").hidden=false;
+  }
+  function mSave(){
+    if(!mOrder)return; const rev=el("m-date").value, note=el("m-note").value.trim();
+    if(!rev){el("m-msgDone").textContent="Pick a new delivery date first.";return;}
+    const ovr=getOvr(); ovr[mOrder.buyer]={revised:rev,note:note,savedAt:new Date().toISOString()}; setOvr(ovr);
+    renderLate(); el("m-msgDone").textContent="Saved. Now update this order's due date in Tally too.";
+    setTimeout(()=>{el("modal").hidden=true;},1100);
+  }
+  function mCopy(){const t=el("m-msg");t.select();try{document.execCommand("copy");}catch(e){} if(navigator.clipboard)navigator.clipboard.writeText(t.value).catch(()=>{}); el("m-msgDone").textContent="Message copied.";}
   function start(){ el("login").hidden=true; el("app").hidden=false; load(); }
 
   document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>draw(b.dataset.w));
   document.querySelectorAll("[data-tile],[data-note]").forEach(c=>c.addEventListener("click",()=>openTile(c)));
   el("detail-close").addEventListener("click",closeDetail);
+  el("m-close").addEventListener("click",()=>el("modal").hidden=true);
+  el("modal").addEventListener("click",e=>{if(e.target===el("modal"))el("modal").hidden=true;});
+  el("m-copy").addEventListener("click",mCopy);
+  el("m-save").addEventListener("click",mSave);
+  el("m-clear").addEventListener("click",()=>{const o=getOvr();if(mOrder){delete o[mOrder.buyer];setOvr(o);renderLate();el("m-date").value="";el("m-note").value="";mBuildMsg();el("m-msgDone").textContent="Revised date cleared.";}});
+  el("m-date").addEventListener("input",mBuildMsg);
   initCustom();
   el("login").addEventListener("submit",async ev=>{ev.preventDefault();const btn=el("ls");btn.disabled=true;el("lerr").hidden=true;
     try{const name=el("le").value.trim().toLowerCase();
