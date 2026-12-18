@@ -212,6 +212,7 @@
         <h2>Production by line</h2>
         <p class="note">Live from Tally process journals — by process (Tally has no machine tag).</p>
         <div id="byline"><p class="skel">Loading…</p></div>
+        <div class="detail" id="byline-detail" hidden></div>
       </div>
     </div>
 
@@ -219,6 +220,7 @@
       <h2>Jumbo rolls opened</h2>
       <p class="note">Each roll traced down to its cut lots, by batch code — live.</p>
       <div id="jumbo-list"><p class="skel">Loading…</p></div>
+      <div class="detail" id="jumbo-detail" hidden></div>
     </div>
 
     <div class="tp">
@@ -352,9 +354,12 @@
     const byline=[];
     for(const pk of Object.keys(PNAME)){
       const rows=P.filter(r=>r.proc===pk); if(!rows.length) continue;
-      const kg=rows.filter(r=>isK(r.unit)).reduce((s,r)=>s+ +r.qty,0), pc=rows.filter(r=>isP(r.unit)).reduce((s,r)=>s+ +r.qty,0),
-            mt=rows.filter(r=>isM(r.unit)).reduce((s,r)=>s+ +r.qty,0), re=rows.filter(r=>isR(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+      const mt=rows.filter(r=>isM(r.unit)).reduce((s,r)=>s+ +r.qty,0), pc=rows.filter(r=>isP(r.unit)).reduce((s,r)=>s+ +r.qty,0),
+            re=rows.filter(r=>isR(r.unit)).reduce((s,r)=>s+ +r.qty,0), kg=rows.filter(r=>isK(r.unit)).reduce((s,r)=>s+ +r.qty,0);
+      const known=r=>isM(r.unit)||isP(r.unit)||isR(r.unit)||isK(r.unit);
+      const other={}; rows.filter(r=>!known(r)).forEach(r=>{const u=(r.unit&&r.unit!=="?")?r.unit:"";other[u]=(other[u]||0)+ +r.qty;});
       const parts=[]; if(mt)parts.push(num(mt)+" m"); if(pc)parts.push(num(pc)+" pcs"); if(re)parts.push(num(re)+" reels"); if(kg)parts.push(num(kg)+" kg");
+      Object.keys(other).forEach(u=>{if(other[u])parts.push(num(other[u])+(u?(" "+u):""));});
       byline.push([pk,PNAME[pk],parts.join(" · ")||"—"]);
     }
     const jumbos=new Set(SL.filter(r=>r.direction==="out").map(r=>r.batch)).size;
@@ -401,6 +406,7 @@
 
   function draw(view){
     cur=view; closeDetail();
+    ["byline-detail","jumbo-detail"].forEach(id=>{const h=el(id);if(h){h.hidden=true;h.dataset.key="";h.replaceChildren();}});
     document.querySelectorAll(".toggle button").forEach(x=>x.classList.toggle("on",x.dataset.w===view));
     el("cd").hidden=view!=="custom";
     if(view==="custom" && (!MODEL||!MODEL.M.custom)){ clearTiles(); el("eyebrow").textContent="MAKE TO DELIVER · CUSTOM"; return; }
@@ -467,34 +473,38 @@
     const foot=footCells?("<tr>"+footCells.map((f,i)=>`<td${cols[i]&&cols[i][2]?' class="num"':''}>${f}</td>`).join("")+"</tr>"):"";
     return `<div class="tbl-wrap"><table class="tbl"><thead>${head}</thead><tbody>${body}</tbody>${foot?`<tfoot>${foot}</tfoot>`:""}</table></div>`;
   }
-  function openDrill(title,w,loader){
-    closeDetail(); const myToken=drillToken;
-    const det=el("detail"),body=el("detail-body"),ttl=el("detail-title");
-    det.hidden=false;
-    ttl.innerHTML=esc(title)+(w&&w[0]?` <small>${w[0]===w[1]?shortD(w[0]):(shortD(w[0])+" – "+shortD(w[1]))}</small>`:"");
-    body.innerHTML='<p class="empty">Reading from Tally…</p>';
-    try{det.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}
-    loader().then(html=>{if(drillToken===myToken)body.innerHTML=html;})
-      .catch(e=>{if(drillToken===myToken)body.innerHTML='<p class="empty">Could not load: '+esc((e&&e.message)||"error")+'</p>';});
+  // inline drill rendered directly under the panel that was clicked (toggles on re-click)
+  function panelDrill(hostId,key,title,w,loader){
+    const host=el(hostId);
+    if(host.dataset.key===key && !host.hidden){host.hidden=true;host.dataset.key="";host.replaceChildren();return;}
+    closeDetail();
+    host.dataset.key=key; host.hidden=false;
+    const winLbl=w&&w[0]?` <small>${w[0]===w[1]?shortD(w[0]):(shortD(w[0])+" – "+shortD(w[1]))}</small>`:"";
+    host.innerHTML=`<div class="detail-hd"><span class="t">${esc(title)}${winLbl}</span><button class="detail-close">close ✕</button></div><div class="ibody"><p class="empty">Reading from Tally…</p></div>`;
+    host.querySelector(".detail-close").onclick=()=>{host.hidden=true;host.dataset.key="";host.replaceChildren();};
+    const myToken=++drillToken, body=host.querySelector(".ibody");
+    loader().then(html=>{if(drillToken===myToken&&host.dataset.key===key)body.innerHTML=html;})
+      .catch(e=>{if(drillToken===myToken&&host.dataset.key===key)body.innerHTML='<p class="empty">Could not load: '+esc((e&&e.message)||"error")+'</p>';});
   }
+  function unitParts(obj){const o=Object.keys(obj);return o.length?o.map(u=>num(obj[u])+(u?(" "+u):"")).join(" · "):"—";}
   function openProcess(pk){
     const w=MODEL&&MODEL.win[cur]; const nm=PNAME[pk]||pk;
-    if(!w||!w[0]){ openDrill(nm+" — items & batches",null,()=>Promise.resolve('<p class="empty">Pick a date first.</p>')); return; }
-    openDrill(nm+" — items, batches & godown",w,async()=>{
+    if(!w||!w[0]){ panelDrill("byline-detail",pk,nm+" — items & batches",null,()=>Promise.resolve('<p class="empty">Pick a date first.</p>')); return; }
+    panelDrill("byline-detail",pk,nm+" — items, batches & godown",w,async()=>{
       const rows=await ask(PROC_DETAIL(pk,w[0],w[1]));
-      const disp=rows.map(r=>({date:shortD(r.date),item:r.item,batch:r.batch||"—",godown:r.godown||"—",qtyd:num(r.qty)+" "+(r.unit||"")}));
-      const ut={}; rows.forEach(r=>{const u=r.unit||"?";ut[u]=(ut[u]||0)+ +r.qty;});
-      const utStr=Object.keys(ut).length?Object.keys(ut).map(u=>num(ut[u])+" "+u).join(" · "):"—";
+      const disp=rows.map(r=>({date:shortD(r.date),item:r.item,batch:r.batch||"—",godown:r.godown||"—",qtyd:num(r.qty)+(r.unit?(" "+r.unit):"")}));
+      const ut={}; rows.forEach(r=>{const u=(r.unit&&r.unit!=="?")?r.unit:"";ut[u]=(ut[u]||0)+ +r.qty;});
       const cols=[["date","Date",0],["item","Item",0],["batch","Batch",0],["godown","Godown",0],["qtyd","Qty",1]];
-      return drillTable(cols,disp,["Total · "+rows.length+" rows","","","",utStr]);
+      return drillTable(cols,disp,["Total · "+rows.length+" rows","","","",unitParts(ut)]);
     });
   }
   function openJumbo(vg,roll){
-    openDrill("Roll "+roll+" — cut lots & godown",null,async()=>{
+    panelDrill("jumbo-detail",vg,"Roll "+roll+" — cut lots & godown",null,async()=>{
       const rows=await ask(JUMBO_DETAIL(vg));
-      const disp=rows.map(r=>({lot:r.lot||"—",item:r.item,godown:r.godown||"—",qtyd:num(r.qty)+" "+(r.unit||"")}));
+      const disp=rows.map(r=>({lot:r.lot||"—",item:r.item,godown:r.godown||"—",qtyd:num(r.qty)+(r.unit?(" "+r.unit):"")}));
+      const ut={}; rows.forEach(r=>{const u=(r.unit&&r.unit!=="?")?r.unit:"";ut[u]=(ut[u]||0)+ +r.qty;});
       const cols=[["lot","Cut lot (batch)",0],["item","Item",0],["godown","Godown",0],["qtyd","Qty",1]];
-      return drillTable(cols,disp,["Total · "+rows.length+" lots","","",""]);
+      return drillTable(cols,disp,["Total · "+rows.length+" lots","","",unitParts(ut)]);
     });
   }
 
